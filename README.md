@@ -1,5 +1,7 @@
 # NotePad 记事本应用（移动软件开发期中实验）
 
+> 项目仓库：<https://github.com/beaver10086/Notepad>
+
 本项目基于 Android 官方 NotePad 示例源码（`github.com/fjnu-cse/NotePad`）进行功能扩展，是《移动软件开发》课程的期中实验成果。项目使用 Java + 原生 Android SDK 开发，所有新增功能均在原项目结构上修改完成，没有重写原有的笔记存储与 ContentProvider 机制。
 
 > **一句话概括完成的工作**：在原示例「只能写纯文本笔记」的基础上，增加了时间戳显示、标题/正文搜索两项必做功能，以及界面美化与深浅主题切换、笔记分类、笔记排序三项扩展功能，并对数据库做了向后兼容的升级。
@@ -271,23 +273,19 @@ Notepad/
 
 ---
 
-## 十、上传 GitHub（待用户确认后执行）
+## 十、GitHub 仓库
 
-代码完成后需要：
-1. 在 GitHub 创建仓库 `Notepad`。
-2. 确认 `.gitignore` 已排除 `.gradle/`、`build/`、`.idea/`、`local.properties`。
-3. 初始化 Git 仓库并提交：
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: NotePad midterm project with timestamp, search, category, sort and UI polish"
-   git branch -M main
-   git remote add origin <your-repo-url>
-   git push -u origin main
-   ```
-4. 把仓库地址填入本节，并在 README 顶部添加仓库链接。
+项目源码与本文档已发布至：**<https://github.com/beaver10086/Notepad>**
 
-> 当前项目尚未上传，等待确认后再执行。
+仓库中已包含完整的 Android Studio 工程、运行截图（`docs/screenshots/`）和本 README。构建产物（`build/`）、本地 SDK 配置（`local.properties`）、机器相关的 Gradle 配置等已通过 `.gitignore` 排除，克隆后可直接用 Android Studio 打开并构建。
+
+从零克隆并运行：
+
+```bash
+git clone https://github.com/beaver10086/Notepad.git
+cd Notepad
+# 用 Android Studio 打开项目根目录，等待 Gradle Sync 后点击运行
+```
 
 ---
 
