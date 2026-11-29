@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme-aware colors so both light and dark themes share the same layouts. -->
+    <declare-styleable name="NotepadTheme">
+        <attr name="noteCardBg" format="reference" />
+        <attr name="noteCardBorder" format="color" />
+        <attr name="noteTitleColor" format="color" />
+        <attr name="noteMetaColor" format="color" />
+        <attr name="chipBg" format="reference" />
+        <attr name="chipTextColor" format="color" />
+        <attr name="categoryBoxBg" format="reference" />
+        <attr name="categoryBoxBorder" format="color" />
+        <attr name="categoryLabelColor" format="color" />
+        <attr name="editorTextColor" format="color" />
+        <attr name="editorHintColor" format="color" />
+        <attr name="lineColor" format="color" />
+    </declare-styleable>
+</resources>

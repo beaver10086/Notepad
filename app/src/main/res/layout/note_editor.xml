@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Editor layout: dedicated title field, framed category selector, plain note body. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="?android:attr/windowBackground"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- First line: the note title (the note's name). -->
+    <EditText
+        android:id="@+id/note_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="5dp"
+        android:hint="@string/hint_note_title"
+        android:background="@android:color/transparent"
+        android:inputType="textCapSentences"
+        android:maxLines="2"
+        android:textColor="?attr/editorTextColor"
+        android:textColorHint="?attr/editorHintColor"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <!-- Second block: category, framed off from title and body. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="?attr/categoryBoxBg"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginRight="12dp"
+            android:text="@string/category_label"
+            android:textColor="?attr/categoryLabelColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/note_category"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1"
+            android:entries="@array/note_categories"
+            android:spinnerMode="dialog" />
+    </LinearLayout>
+
+    <!-- Body of the note. -->
+    <view
+        class="com.example.android.notepad.NoteEditor$LinedEditText"
+        android:id="@+id/note"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp"
+        android:background="@android:color/transparent"
+        android:gravity="top"
+        android:inputType="textCapSentences|textMultiLine"
+        android:padding="5dp"
+        android:scrollbars="vertical"
+        android:textColor="?attr/editorTextColor"
+        android:textSize="20sp" />
+
+</LinearLayout>
