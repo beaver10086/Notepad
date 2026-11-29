@@ -4,21 +4,21 @@
 
 本项目基于 Android 官方 NotePad 示例源码（`github.com/fjnu-cse/NotePad`）进行功能扩展，是《移动软件开发》课程的期中实验成果。项目使用 Java + 原生 Android SDK 开发，所有新增功能均在原项目结构上修改完成，没有重写原有的笔记存储与 ContentProvider 机制。
 
-> **一句话概括完成的工作**：在原示例「只能写纯文本笔记」的基础上，增加了时间戳显示、标题/正文搜索两项必做功能，以及界面美化与深浅主题切换、笔记分类、笔记排序三项扩展功能，并对数据库做了向后兼容的升级。
+> 在原示例「只能写纯文本笔记」的基础上，增加了时间戳显示、标题/正文搜索两项必做功能，以及界面美化与深浅主题切换、笔记分类、笔记排序三项扩展功能，并对数据库做了向后兼容的升级。
 
 ---
 
 ## 一、实验要求与完成情况
 
-根据课程要求，本项目需要完成：
+根据课程要求，本项目完成了：
 
-| 类别 | 要求 | 完成情况 |
-|---|---|---|
-| 必做 1 | NoteList 界面中笔记条目增加时间戳显示 | ✅ 每条笔记显示修改时间，格式 `yyyy-MM-dd HH:mm` |
-| 必做 2 | 添加笔记查询功能（根据标题或内容查询） | ✅ 顶部搜索框，实时按标题/正文模糊匹配 |
-| 附加 1 | UI 美化 | ✅ 卡片式列表、分类标签、独立标题输入、深浅主题切换（持久化）、空状态提示 |
-| 附加 2 | 笔记分类 | ✅ 4 个预置分类（默认/工作/学习/生活），编辑页可选，列表可按分类筛选 |
-| 附加 3 | 笔记排序 | ✅ 按修改时间升序/降序、按标题排序 |
+| 类别   | 要求                      | 完成情况                                |
+| ---- | ----------------------- | ----------------------------------- |
+| 必做 1 | NoteList 界面中笔记条目增加时间戳显示 | 每条笔记显示修改时间                          |
+| 必做 2 | 添加笔记查询功能（根据标题或内容查询）     | 顶部搜索框，实时按标题/正文模糊匹配                  |
+| 附加 1 | UI 美化                   | 卡片式列表、分类标签、独立标题输入、深浅主题切换（持久化）、空状态提示 |
+| 附加 2 | 笔记分类                    | 4 个预置分类（默认/工作/学习/生活），编辑页可选，列表可按分类筛选 |
+| 附加 3 | 笔记排序                    | 按修改时间升序/降序、按标题排序                    |
 
 课程要求附加功能至少 2 项，本项目实现了 3 项。
 
@@ -26,35 +26,33 @@
 
 ## 二、界面预览
 
-> 以下截图均来自本项目在 Android 模拟器上的实际运行效果，原始图片见 `docs/screenshots/`。
-
 ### 首页：笔记列表（浅色主题）
 
-![笔记列表-浅色主题](docs/screenshots/01-note-list.png)
+<img src="docs/screenshots/01-note-list.png" width="300" alt="笔记列表-浅色主题">
 
 每条笔记以圆角卡片展示三行信息：**标题**（第一行）、**分类标签 + 修改时间**（第二行），时间戳精确到分钟。
 
 ### 编辑页：独立标题 + 分类框 + 正文
 
-![编辑页](docs/screenshots/02-note-editor.png)
+<img src="docs/screenshots/02-note-editor.png" width="300" alt="编辑页">
 
 第一行是独立的标题输入框，第二行是用边框框起的分类选择区（「分类」标签字号大于下拉项），下方是正文输入区。
 
 ### 搜索结果
 
-![搜索结果](docs/screenshots/03-search.png)
+<img src="docs/screenshots/03-search.png" width="300" alt="搜索结果">
 
 在搜索框输入关键字后实时过滤，列表只显示标题或正文命中的笔记（图中搜索 `xixi`）。
 
 ### 更多菜单：排序 / 分类筛选 / 主题切换
 
-![更多菜单](docs/screenshots/04-more-menu.png)
+<img src="docs/screenshots/04-more-menu.png" width="300" alt="更多菜单">
 
 ### 深色主题
 
-| 首页列表 | 编辑页 |
-|---|---|
-| ![深色主题列表](docs/screenshots/05-dark-theme-list.png) | ![深色主题编辑页](docs/screenshots/06-dark-theme-editor.png) |
+| 首页列表   | 编辑页     |
+| ------ | ------- |
+| 深色主题列表 | 深色主题编辑页 |
 
 深浅主题通过菜单一键切换，标题栏、卡片、标签、编辑页文字颜色全部同步变化；选择会被保存，重启应用后仍保持。
 
@@ -63,34 +61,40 @@
 ## 三、功能说明
 
 ### 1. 时间戳显示
+
 - 列表项的第三行显示 `修改于 yyyy-MM-dd HH:mm`。
 - 时间取自数据库的 `modified` 字段，每次编辑笔记自动更新。
 - 使用 `SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault())` 格式化。
 
 ### 2. 笔记搜索
+
 - 点击标题栏的搜索图标展开 `SearchView`。
 - 输入关键字后实时过滤，匹配规则为 `title LIKE %关键字% OR note LIKE %关键字%`。
 - 搜索与分类筛选可以叠加；清空搜索框恢复全部笔记。
 - 没有结果时列表区域显示友好的空状态提示。
 
 ### 3. UI 美化与主题切换
+
 - 定义两套主题：`@style/AppTheme`（浅色，Material Light）与 `@style/AppThemeDark`（深色，Material），靛蓝主色。
 - 列表项改为圆角卡片，标题加粗，分类以彩色 chip 呈现；编辑页的分类区用边框框起，「分类」标签字号更大。
 - **主题切换**：列表页菜单「切换主题」可在深色/浅色之间切换，选择通过 `SharedPreferences` 持久化，重启应用仍保持；标题栏、卡片、标签、编辑页颜色全部跟随主题（通过 `attrs.xml` 自定义属性 + `?attr/` 引用实现）。
 - 笔记有独立的标题输入框（第一行），正文去掉多余横线，界面更清爽。
 
 ### 4. 笔记分类
+
 - 预置分类：默认、工作、学习、生活。
 - 新建或编辑笔记时通过 Spinner 选择分类。
 - 列表菜单「分类筛选」中可按分类查看笔记，也可切回「全部分类」。
 
 ### 5. 笔记排序
+
 - 列表菜单「排序方式」提供三种排序：
   - 修改时间（最新优先，默认）
   - 修改时间（最早优先）
   - 标题（A-Z，不区分大小写）
 
 ### 6. 原有功能保留
+
 - 新建、编辑、保存、撤销修改、删除、复制/粘贴笔记。
 - 长按列表项的上下文菜单（打开、复制、删除）。
 - ContentProvider 数据共享、Live Folder 支持。
@@ -101,23 +105,23 @@
 
 为便于核对实际工作量，下面按文件列出在原 `fjnu-cse/NotePad` 源码基础上的具体改动：
 
-| 文件 | 改动类型 | 具体工作 |
-|---|---|---|
-| `NotePad.java` | 修改 | 新增 `COLUMN_NAME_CATEGORY`（分类字段）与 `DEFAULT_CATEGORY` 常量，作为数据库与界面之间的字段契约 |
-| `NotePadProvider.java` | 修改 | 数据库版本 2→3；`onCreate` 建表增加 `category` 列；`onUpgrade` 改用 `ALTER TABLE ADD COLUMN` 保留旧数据（原示例为删表重建）；projection map 注册新列；insert 时补默认分类 |
-| `NotesList.java` | 重写 | 列表查询由 `managedQuery` 改为 `LoaderManager + CursorLoader`；实现 `SearchView.OnQueryTextListener`；新增搜索关键字、分类筛选、排序状态变量并拼接到查询/排序参数；`ViewBinder` 格式化时间戳并为「无标题笔记」提供占位；新增主题切换菜单处理与 `recreate()`；空状态视图绑定 |
-| `NoteEditor.java` | 修改 | 新增独立标题输入框的读写逻辑（读取、保存、撤销、粘贴、删除全链路兼容标题）；新增分类 Spinner 的回填与保存；编辑页在 `onCreate` 前套用主题；正文 `LinedEditText` 去掉横线绘制 |
-| `ThemeUtils.java` | 新增 | 封装 `SharedPreferences` 主题偏好读写与 `applyTheme()`，供列表页和编辑页复用 |
-| `attrs.xml` | 新增 | 声明 11 个主题颜色属性，使布局可通过 `?attr/` 引用主题色 |
-| `styles.xml` | 重写 | 定义浅色/深色两套主题及各自的 ActionBar 样式；退出 Android 15 强制 edge-to-edge 以修复内容被状态栏遮挡 |
-| `note_editor.xml` | 重写 | 改为「标题输入框 + 带边框分类区 + 正文」三段式布局，颜色全部用 `?attr/` 引用 |
-| `noteslist_item.xml` | 重写 | 改为圆角卡片布局，标题/分类 chip/时间戳分层显示 |
-| `noteslist.xml` | 修改 | 增加空状态视图并设置 `fitsSystemWindows` |
-| `list_options_menu.xml` | 修改 | 新增「排序方式」「分类筛选」「切换主题」菜单项 |
-| `strings.xml` | 修改 | 新增中文本地化文案与 4 项分类数组 |
-| `drawable/*.xml` | 新增 | 卡片、分类 chip、分类框的浅色/深色 `<shape>` 背景共 6 个 |
-| `build.gradle.kts` 等 | 修改 | 构建脚本由旧 Groovy 迁移到 Kotlin DSL，升级 AGP/Gradle/SDK 版本以适配当前 Android Studio |
-| `README.md` | 编写 | 编写本文档，含功能说明、运行截图、技术实现与构建指南 |
+| 文件                      | 改动类型 | 具体工作                                                                                                                                                                                        |
+| ----------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NotePad.java`          | 修改   | 新增 `COLUMN_NAME_CATEGORY`（分类字段）与 `DEFAULT_CATEGORY` 常量，作为数据库与界面之间的字段契约                                                                                                                      |
+| `NotePadProvider.java`  | 修改   | 数据库版本 2→3；`onCreate` 建表增加 `category` 列；`onUpgrade` 改用 `ALTER TABLE ADD COLUMN` 保留旧数据（原示例为删表重建）；projection map 注册新列；insert 时补默认分类                                                            |
+| `NotesList.java`        | 重写   | 列表查询由 `managedQuery` 改为 `LoaderManager + CursorLoader`；实现 `SearchView.OnQueryTextListener`；新增搜索关键字、分类筛选、排序状态变量并拼接到查询/排序参数；`ViewBinder` 格式化时间戳并为「无标题笔记」提供占位；新增主题切换菜单处理与 `recreate()`；空状态视图绑定 |
+| `NoteEditor.java`       | 修改   | 新增独立标题输入框的读写逻辑（读取、保存、撤销、粘贴、删除全链路兼容标题）；新增分类 Spinner 的回填与保存；编辑页在 `onCreate` 前套用主题；正文 `LinedEditText` 去掉横线绘制                                                                                   |
+| `ThemeUtils.java`       | 新增   | 封装 `SharedPreferences` 主题偏好读写与 `applyTheme()`，供列表页和编辑页复用                                                                                                                                    |
+| `attrs.xml`             | 新增   | 声明 11 个主题颜色属性，使布局可通过 `?attr/` 引用主题色                                                                                                                                                         |
+| `styles.xml`            | 重写   | 定义浅色/深色两套主题及各自的 ActionBar 样式；退出 Android 15 强制 edge-to-edge 以修复内容被状态栏遮挡                                                                                                                      |
+| `note_editor.xml`       | 重写   | 改为「标题输入框 + 带边框分类区 + 正文」三段式布局，颜色全部用 `?attr/` 引用                                                                                                                                              |
+| `noteslist_item.xml`    | 重写   | 改为圆角卡片布局，标题/分类 chip/时间戳分层显示                                                                                                                                                                 |
+| `noteslist.xml`         | 修改   | 增加空状态视图并设置 `fitsSystemWindows`                                                                                                                                                              |
+| `list_options_menu.xml` | 修改   | 新增「排序方式」「分类筛选」「切换主题」菜单项                                                                                                                                                                     |
+| `strings.xml`           | 修改   | 新增中文本地化文案与 4 项分类数组                                                                                                                                                                          |
+| `drawable/*.xml`        | 新增   | 卡片、分类 chip、分类框的浅色/深色 `<shape>` 背景共 6 个                                                                                                                                                      |
+| `build.gradle.kts` 等    | 修改   | 构建脚本由旧 Groovy 迁移到 Kotlin DSL，升级 AGP/Gradle/SDK 版本以适配当前 Android Studio                                                                                                                       |
+| `README.md`             | 编写   | 编写本文档，含功能说明、运行截图、技术实现与构建指南                                                                                                                                                                  |
 
 此外，还完成了工程整理（移除旧版不兼容的测试目录与构建文件）、编译验证、模拟器部署与逐项功能截图。
 
@@ -125,27 +129,31 @@
 
 ## 五、运行环境与构建
 
-| 项目 | 版本 |
-|---|---|
-| Android Studio | 支持 AGP 9.x 的版本 |
-| Android Gradle Plugin | 9.3.0 |
-| Gradle | 9.5.0（wrapper 自动下载） |
-| JDK | 17+ |
-| compileSdk / targetSdk | 37 |
-| minSdk | 21（Android 5.0） |
-| 语言 | Java 17 |
+| 项目                     | 版本                  |
+| ---------------------- | ------------------- |
+| Android Studio         | 支持 AGP 9.x 的版本      |
+| Android Gradle Plugin  | 9.3.0               |
+| Gradle                 | 9.5.0（wrapper 自动下载） |
+| JDK                    | 17+                 |
+| compileSdk / targetSdk | 37                  |
+| minSdk                 | 21（Android 5.0）     |
+| 语言                     | Java 17             |
 
 ### 使用 Android Studio
+
 1. 打开 Android Studio，选择 `Open`，选中本项目根目录 `Notepad`。
 2. 等待 Gradle Sync 完成（首次需要下载依赖）。
 3. 连接真机或启动模拟器，点击运行按钮。
 
 ### 命令行构建
+
 ```bash
 cd Notepad
 ./gradlew assembleDebug
 ```
+
 生成的 APK 位于：
+
 ```
 app/build/outputs/apk/debug/app-debug.apk
 ```
@@ -197,7 +205,9 @@ Notepad/
 ## 七、核心实现说明
 
 ### 1. 时间戳
+
 在 `NotePad.Notes` 中已有 `modified` 字段，改造点为：
+
 - `NotesList.PROJECTION` 增加 `COLUMN_NAME_MODIFICATION_DATE`。
 - `SimpleCursorAdapter.ViewBinder` 拦截 `R.id.note_date`，把 long 型时间戳格式化为字符串：
   ```java
@@ -212,7 +222,9 @@ Notepad/
 - `NoteEditor.updateNote()` 每次保存都写入当前时间，因此时间随编辑更新。
 
 ### 2. 搜索
+
 `NotesList` 实现 `SearchView.OnQueryTextListener`：
+
 - `onQueryTextChange()` / `onQueryTextSubmit()` 更新 `mSearchQuery` 并调用 `restartLoader()`。
 - `onCreateLoader()` 根据关键字构造：
   ```sql
@@ -222,6 +234,7 @@ Notepad/
 - 查询通过 `CursorLoader` 在后台线程执行，结果自动替换 Adapter 的 Cursor，因此输入时列表实时刷新。
 
 ### 3. 分类与数据库升级
+
 - `NotePad.Notes` 新增 `COLUMN_NAME_CATEGORY = "category"` 和 `DEFAULT_CATEGORY = "默认"`。
 - 数据库版本从 2 升到 3。`onUpgrade()` 使用：
   ```sql
@@ -232,12 +245,16 @@ Notepad/
 - `NoteEditor` 的 Spinner 在 `onResume()` 中回填已有分类，在 `updateNote()` 中写回数据库。
 - `NotesList` 通过 `mCategoryFilter` 拼接 `category = ?` 条件实现筛选，可与搜索条件叠加。
 
+
 ### 4. 排序
+
 `mSortOrder` 作为 `CursorLoader` 的 sortOrder 参数传给 Provider：
+
 - `modified DESC` / `modified ASC`
 - `title COLLATE NOCASE ASC`
 
 ### 5. UI 美化与主题切换
+
 - `styles.xml` 定义浅色 `AppTheme` 与深色 `AppThemeDark` 两套主题，`attrs.xml` 声明主题颜色属性，布局用 `?attr/xxx` 引用，切换主题时所有颜色自动跟随。
 - `ThemeUtils.applyTheme()` 在 Activity 的 `onCreate()` 之前（super 之前）调用 `setTheme()`；点击菜单切换后写入 `SharedPreferences` 并 `recreate()` 重建界面。
 - `note_item_bg.xml` 等 `<shape>` 资源实现圆角卡片、分类 chip、分类框，各配一份深色版本。
@@ -250,16 +267,16 @@ Notepad/
 
 在 Android 模拟器（Pixel_10_Pro，Android 16）上逐项验证：
 
-| 验证项 | 操作 | 结果 |
-|---|---|---|
-| 编译 | `./gradlew assembleDebug` | BUILD SUCCESSFUL，APK 正常生成 |
-| 时间戳 | 新建/编辑笔记后返回首页 | 卡片显示「修改于 yyyy-MM-dd HH:mm」，编辑后时间更新 |
-| 搜索 | 输入标题关键字、正文关键字 | 命中对应笔记；清空后恢复全部；无结果显示空状态 |
-| 分类 | 编辑页选择分类后保存，首页按分类筛选 | 分类标签正确，筛选只显示该分类笔记 |
-| 排序 | 菜单切换三种排序 | 列表顺序按所选规则变化 |
-| 主题切换 | 菜单切换深色/浅色，杀进程重启 | 界面即时换肤，重启后保持上次选择 |
-| 数据库升级 | 从旧版本数据启动 | 旧笔记未丢失，分类默认为「默认」 |
-| 原有功能 | 长按菜单、复制、粘贴、撤销、删除 | 均正常工作 |
+| 验证项   | 操作                        | 结果                                 |
+| ----- | ------------------------- | ---------------------------------- |
+| 编译    | `./gradlew assembleDebug` | BUILD SUCCESSFUL，APK 正常生成          |
+| 时间戳   | 新建/编辑笔记后返回首页              | 卡片显示「修改于 yyyy-MM-dd HH:mm」，编辑后时间更新 |
+| 搜索    | 输入标题关键字、正文关键字             | 命中对应笔记；清空后恢复全部；无结果显示空状态            |
+| 分类    | 编辑页选择分类后保存，首页按分类筛选        | 分类标签正确，筛选只显示该分类笔记                  |
+| 排序    | 菜单切换三种排序                  | 列表顺序按所选规则变化                        |
+| 主题切换  | 菜单切换深色/浅色，杀进程重启           | 界面即时换肤，重启后保持上次选择                   |
+| 数据库升级 | 从旧版本数据启动                  | 旧笔记未丢失，分类默认为「默认」                   |
+| 原有功能  | 长按菜单、复制、粘贴、撤销、删除          | 均正常工作                              |
 
 ---
 
@@ -305,4 +322,4 @@ cd Notepad
 
 - 课程：移动软件开发（基于 Android 技术）
 - 实验：期中实验 — NotePad 记事本应用
-- 作者：_（填写姓名/学号）_
+- 作者：*徐诗涵 121052024020*
