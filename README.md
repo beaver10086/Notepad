@@ -26,35 +26,63 @@
 
 ## 二、界面预览
 
-### 首页：笔记列表（浅色主题）
+> 以下 14 张截图均为 Android 模拟器（Pixel_10_Pro / Android 16）上的真实运行画面，统一保存在 `docs/screenshots/`，覆盖浅色/深色主题、搜索、分类、排序、空状态与长按菜单等全部功能。
 
-<img src="docs/screenshots/01-note-list.png" width="300" alt="笔记列表-浅色主题">
+### 1. 浅色主题：首页列表与编辑页
 
-每条笔记以圆角卡片展示三行信息：**标题**（第一行）、**分类标签 + 修改时间**（第二行），时间戳精确到分钟。
+| 笔记列表（浅色） | 编辑页（独立标题 + 分类框 + 正文） |
+| --- | --- |
+| <img src="docs/screenshots/01-note-list.png" width="300" alt="笔记列表-浅色主题"> | <img src="docs/screenshots/02-note-editor.png" width="300" alt="编辑页"> |
 
-### 编辑页：独立标题 + 分类框 + 正文
+每条笔记以圆角卡片展示 **标题**、**分类标签**（工作 / 默认）与 **修改于 yyyy-MM-dd HH:mm**，时间戳精确到分钟。编辑页第一行是独立标题输入框，第二行是带边框的分类选择区（「分类」标签字号大于下拉项），下方为正文。
 
-<img src="docs/screenshots/02-note-editor.png" width="300" alt="编辑页">
+### 2. 搜索结果与空状态
 
-第一行是独立的标题输入框，第二行是用边框框起的分类选择区（「分类」标签字号大于下拉项），下方是正文输入区。
+| 搜索命中（关键字 `xixi`） | 无匹配结果时的空状态 |
+| --- | --- |
+| <img src="docs/screenshots/03-search.png" width="300" alt="搜索结果"> | <img src="docs/screenshots/12-empty-state.png" width="300" alt="搜索空状态"> |
 
-### 搜索结果
+搜索框输入关键字后实时过滤（匹配标题或正文）；没有结果时列表区显示「暂无笔记，或没有匹配的搜索/筛选结果」。
 
-<img src="docs/screenshots/03-search.png" width="300" alt="搜索结果">
+### 3. 笔记分类：标签、选择与筛选
 
-在搜索框输入关键字后实时过滤，列表只显示标题或正文命中的笔记（图中搜索 `xixi`）。
+| 编辑页分类下拉框（默认 / 工作 / 学习 / 生活） | 更多菜单 → 分类筛选 |
+| --- | --- |
+| <img src="docs/screenshots/14-category-spinner.png" width="300" alt="分类下拉框"> | <img src="docs/screenshots/08-category-filter-menu.png" width="300" alt="分类筛选菜单"> |
 
-### 更多菜单：排序 / 分类筛选 / 主题切换
+| 筛选结果：仅显示「工作」分类笔记 |
+| --- |
+| <img src="docs/screenshots/09-category-filtered-work.png" width="300" alt="按工作分类筛选结果"> |
 
-<img src="docs/screenshots/04-more-menu.png" width="300" alt="更多菜单">
+列表卡片上直接显示彩色分类标签；编辑页用 Spinner 选择分类，列表菜单可按「全部分类 / 默认 / 工作 / 学习 / 生活」筛选，筛选可与搜索叠加。
 
-### 深色主题
+### 4. 笔记排序：菜单与效果
+
+| 更多菜单 → 排序方式（三种排序） | 按标题（A-Z）排序后的列表 |
+| --- | --- |
+| <img src="docs/screenshots/10-sort-menu.png" width="300" alt="排序菜单"> | <img src="docs/screenshots/11-sort-by-title.png" width="300" alt="按标题排序结果"> |
+
+提供「修改时间（最新优先 / 最早优先）」与「标题（A-Z，不区分大小写）」三种排序，选择后列表顺序立即变化。
+
+### 5. 深色主题：列表、编辑页与菜单
 
 | 首页列表 | 编辑页 |
 | --- | --- |
 | <img src="docs/screenshots/05-dark-theme-list.png" width="280" alt="深色主题列表"> | <img src="docs/screenshots/06-dark-theme-editor.png" width="280" alt="深色主题编辑页"> |
 
+| 深色主题下的更多菜单（可切回浅色） |
+| --- |
+| <img src="docs/screenshots/07-dark-theme-more-menu.png" width="300" alt="深色主题更多菜单"> |
+
 深浅主题通过菜单一键切换，标题栏、卡片、标签、编辑页文字颜色全部同步变化；选择会被保存，重启应用后仍保持。
+
+### 6. 更多菜单与原有功能
+
+| 浅色主题更多菜单 | 长按列表项的上下文菜单 |
+| --- | --- |
+| <img src="docs/screenshots/04-more-menu.png" width="300" alt="更多菜单"> | <img src="docs/screenshots/13-context-menu.png" width="300" alt="长按上下文菜单"> |
+
+更多菜单集中了排序、分类筛选、主题切换与粘贴；长按笔记可打开、复制、删除或编辑标题，原有交互完整保留。
 
 ---
 
