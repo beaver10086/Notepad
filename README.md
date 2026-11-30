@@ -50,9 +50,9 @@
 
 ### 深色主题
 
-| 首页列表   | 编辑页     |
-| ------ | ------- |
-| 深色主题列表 | 深色主题编辑页 |
+| 首页列表 | 编辑页 |
+| --- | --- |
+| <img src="docs/screenshots/05-dark-theme-list.png" width="280" alt="深色主题列表"> | <img src="docs/screenshots/06-dark-theme-editor.png" width="280" alt="深色主题编辑页"> |
 
 深浅主题通过菜单一键切换，标题栏、卡片、标签、编辑页文字颜色全部同步变化；选择会被保存，重启应用后仍保持。
 
